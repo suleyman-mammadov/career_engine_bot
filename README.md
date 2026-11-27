@@ -4,8 +4,6 @@
 
 **Poland Job Hunter Pro** is a production-grade Python automation platform engineered to continuously monitor thousands of company career portals and Polish/international job boards, score matched positions against a candidate's CV, identify warm referral contacts across five prioritized diaspora/peer tiers, and execute human-paced LinkedIn outreach—all while maintaining strict architectural isolation to protect account integrity.
 
-<img src="docs/architecture-3d.svg" width="100%"/>
-
 
 ## Table of Contents
 
@@ -33,10 +31,11 @@ The platform is deliberately split into **two independent OS processes** coordin
 
 ### 3D Animated Isometric Architecture
 
+<p align="center"><img src="docs/architecture-3d.svg" alt="3D Isometric Architecture" width="100%"/></p>
+
 ### End-to-End Component Flowchart
 
-```
-%%{init: {'theme': 'dark', 'themeVariables': { 'primaryColor': '#1e293b', 'primaryTextColor': '#f8fafc', 'primaryBorderColor': '#38bdf8', 'lineColor': '#64748b', 'secondaryColor': '#0f172a', 'tertiaryColor': '#1e1b4b'}}}%%
+```mermaid
 flowchart TD
     subgraph EXT["🌐 External Data & Search Layer"]
         ATS["9 ATS Platforms<br/>(Greenhouse, Lever, SmartRecruiters,<br/>Ashby, Workday, Teamtailor,<br/>Traffit, eRecruiter, Recruitee)"]
@@ -284,8 +283,7 @@ Because `main.py` (Process 1) writes newly discovered jobs and referral targets 
 
 ### Referral Outreach State Machine (`referral_targets.status`)
 
-```
-%%{init: {'theme': 'dark', 'themeVariables': { 'primaryColor': '#1e293b', 'primaryTextColor': '#f8fafc', 'primaryBorderColor': '#34d399', 'lineColor': '#94a3b8'}}}%%
+```mermaid
 stateDiagram-v2
     [*] --> discovered : ReferralFinder (Serper X-Ray Tier 1–5)
 
