@@ -1,0 +1,24 @@
+[Unit]
+Description=Poland Job Hunter - 24/7 Job Monitoring & Telegram Alerting Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/linkedin_bot
+EnvironmentFile=/opt/linkedin_bot/.env
+ExecStart=/opt/linkedin_bot/.venv/bin/python /opt/linkedin_bot/main.py
+Restart=always
+RestartSec=10
+StartLimitIntervalSec=300
+StartLimitBurst=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=poland-job-hunter
+NoNewPrivileges=true
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

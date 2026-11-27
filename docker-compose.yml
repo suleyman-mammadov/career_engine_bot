@@ -1,0 +1,20 @@
+services:
+  poland-job-hunter:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: poland_job_hunter
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "${WEBAPP_PORT:-8080}:8080"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./cv.pdf:/app/cv.pdf:ro
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "25m"
+        max-file: "5"

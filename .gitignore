@@ -1,0 +1,30 @@
+# Python bytecode & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Environment secrets & personal CV files
+.env
+.env.*
+!.env.example
+cv.pdf
+cv.txt
+cv.md
+cv.json
+
+# Runtime SQLite databases & logs
+data/
+logs/
+*.db
+*.db-shm
+*.db-wal
+*.log
+
+# IDE & OS artifacts
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
