@@ -4,6 +4,9 @@
 
 **Poland Job Hunter Pro** is a production-grade Python automation platform engineered to continuously monitor thousands of company career portals and Polish/international job boards, score matched positions against a candidate's CV, identify warm referral contacts across five prioritized diaspora/peer tiers, and execute human-paced LinkedIn outreach—all while maintaining strict architectural isolation to protect account integrity.
 
+<img src="docs/architecture-3d.svg" width="100%"/>
+
+
 ## Table of Contents
 
 1. [High-Level System Architecture](#1-high-level-system-architecture)
